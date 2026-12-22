@@ -239,7 +239,8 @@ export function buildInteriorEquipment(k,{root,equipment,machines,network}){
     [-26.6,3.1,14],[-36.5,3.1,14],[-36.5,8,14],[-36.5,8,-18],[-51,8,-18]
   ],'mechanical','stucco','GR');
   join('stucco-distributor','board','board-slurry-mixer','in',[
-    [-24.2,3.1,14],[-20,3.1,14],[-20,7,14],[-20,7,-8.5],[-46,7,-8.5]
+    // Keep the cross-line feed above the neighbouring rotating equipment.
+    [-24.2,3.1,14],[-20,3.1,14],[-20,8,14],[-20,8,-8.5],[-46,8,-8.5]
   ],'mechanical','stucco','GK');
   join('drymix-day-bin','out','drymix-screw','in',[],'gravity','stucco','GR');
 

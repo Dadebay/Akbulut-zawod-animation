@@ -145,6 +145,12 @@
 /* The scene's day/night choice stays accessible beside the camera controls. */
 .factory-toolbar .factory-controls { max-width:100%; flex-wrap:wrap; }
 .visual-factory.is-night { background:#101c30; }
+.visual-factory.film-capture .factory-toolbar,
+.visual-factory.film-capture .scene-labels,
+.visual-factory.film-capture .equipment-picker,
+.visual-factory.film-capture .journey-panel,
+.visual-factory.film-capture .model-credit,
+.visual-factory.film-capture .equipment-flow-card { display:none; }
 .is-night .scene-site-label { background:#182b40ed; border-color:#65809a; color:#e2edf7; }
 .is-night .scene-site-link:hover,.is-night .scene-site-link:focus-visible { background:#284964; border-color:#b4d4ef; }
 .is-night .model-credit { color:#c1d3e6; }
