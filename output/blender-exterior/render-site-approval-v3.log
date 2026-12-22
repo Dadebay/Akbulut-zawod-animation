@@ -1,0 +1,10 @@
+00:00.286  blend            | Read blend: "/Users/dadebay/Developer/apps/projects/akbulut-monitor/output/blender-exterior/akbulut-exterior-approval-v2.blend"
+@@TREES@@ adjusted_objects=5770
+/Users/dadebay/Developer/apps/projects/akbulut-monitor/scripts/reference-ground-site-still.py:61: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  pad_mat=bpy.data.materials.new('AKB_RAW_YARD_PHOTO_CONCRETE');pad_mat.use_nodes=True
+00:28.185  render           | Saved: '/Users/dadebay/Developer/apps/projects/akbulut-monitor/output/blender-exterior/akbulut-exterior-blender-approval-v3.png'
+Info: Saved as "akbulut-exterior-approval-v3.blend"
+@@RENDER@@ /Users/dadebay/Developer/apps/projects/akbulut-monitor/output/blender-exterior/akbulut-exterior-blender-approval-v3.png
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

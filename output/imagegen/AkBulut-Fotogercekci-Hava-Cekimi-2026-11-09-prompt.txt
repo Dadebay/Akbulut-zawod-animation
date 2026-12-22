@@ -1,0 +1,24 @@
+Generation method: built-in image_gen, compositing / sketch-to-render.
+Reference 1: Screenshot 2026-11-09 at 16.03.38.png (overhead geometry).
+Reference 2: Screenshot 2026-11-09 at 16.03.25.png (primary composition).
+
+Use case: compositing / sketch-to-render.
+Deliverable: one high-resolution photorealistic aerial establishing image for use as the first frame of a factory video, landscape 16:9, ideally 3840x2160. Not a collage.
+
+INPUT ROLES:
+Image 2 (wide oblique aerial screenshot) is the PRIMARY edit target, camera viewpoint, orientation, site plan, building arrangement and framing reference.
+Image 1 (closer overhead screenshot) is supplementary geometric reference for precise road versus railway routing, entrance court, pool, parking lot, buildings and landscaping. Reconcile details into the SAME single site depicted in image 2.
+
+REQUEST:
+Transform this exact factory complex into a convincing real drone photograph from far away, using the same elevated oblique angle and rotation as image 2. Include the COMPLETE complex in frame with modest surrounding ground on all sides, including the far rear green-roof buildings and their concrete yard, no cropped buildings. Remove every floating label, caption, UI marker, callout, text and watermark. Natural painted lane markings, arrows, zebra crossings and parking stripes must remain.
+
+CRITICAL LAYOUT INVARIANTS:
+Do not redesign the industrial site. Retain the long grey segmented-roof production hall, tall white process towers, raw pale stone storage heaps and narrow shed at the right, small front administration and dining buildings, main gate and paved entrance court. Retain the long green-roof support buildings behind the central rail corridor, rear pale concrete yard, rectangular blue divided water basin on the left, and the separate western parking lot.
+Preserve all road and RAIL alignments and all intersections from the references. There are TWO distinct approximately parallel railway corridors in image 2: the inner diagonal railway along the long side of the production hall, between the factory and the pool/green-roof support complex, carrying the blue-and-white train; and the outer railway along the lower-right factory perimeter, extending across the foreground and toward the right distance. Both must visibly be steel rails on sleepers and gravel ballast, with consistent rail gauge, not asphalt strips. Preserve their through-routes beyond the site. The existing asphalt access road crosses these rail corridors at the reference crossings: depict crisp real level crossings with continuous rails through them. No invented tracks, no extra rail branches, no rail converted to road, no train on asphalt, no cars on rails. Preserve the left perimeter road, the transverse access streets, the central gate access and internal paved court as asphalt ROADS, with their correct connections and markings, clearly distinct from railways.
+
+LANDSCAPING CHANGE:
+The reference trees and wooded gardens are exaggerated. Reduce the trees' heights AND crown widths to approximately half their shown scale; make them modest real planted orchard/landscape trees about 2–4 meters high with visible spacing, trunks, and patches of soil/low ground cover between them. Keep the landscaping within the existing green plots, but substantially reduce the oversized, dense forest-like appearance. Do not enlarge planted plots or let trees obscure roads, rails, pool or buildings. Use natural variation, restrained irrigation greenery in an otherwise dry pale sandy/rocky landscape.
+
+PHOTOREALISM:
+True optical aerial photography, realistic industrial scale, galvanized corrugated roofs and subtle weathering, matte painted white building facades, realistic asphalt and concrete texture, metallic rails and ballast, natural water reflections in the blue basin, credible small parked vehicles and blue-white train at the original locations. Clear natural daylight, consistent soft sunlight and contact shadows, neutral photographic colors, restrained atmospheric depth. Fine detail across the complex suitable for gentle video zoom. Ground-filled aerial composition like image 2, no added dramatic mountain skyline.
+Avoid game graphics, toy miniatures, isometric drawing, glossy CGI, illustration, excessive greenery, oversized trees, fantasy infrastructure, illegible generated signage, text of any kind, changed road/rail topology.

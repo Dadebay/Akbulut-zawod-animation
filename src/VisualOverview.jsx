@@ -11,7 +11,8 @@ import {INTERIOR_VIEWS} from './industrial/interiorEquipment.js';
 const AREAS=[['site','Zawod',Factory],['process','Enjamlar',Warehouse],['lines','Hatlar',Route],['dispatch','Otly',TrainFront],['trucks','TIR',Truck],['oldsite','Köne zawod',Factory],['raw','Çig mal',Mountain],['rawyard','Kabul ediş',Truck],['pond','Howuz',Waves]];
 const EQUIPMENT=[...STATIONS,...INTERIOR_VIEWS];
 const initialArea=()=>{const requested=new URLSearchParams(location.search).get('area');return ['panels','railgate','oldoffice','pavilion'].includes(requested)?requested:AREAS.some(([id])=>id===requested)?requested:'site';};
-const initialEquipment=()=>{const id=new URLSearchParams(location.search).get('equipment');return EQUIPMENT.some(item=>item.id===id)?id:null;};
+const initialEquipment=()=>{const id=new URLSearchParams(location.search).get('equipment');return [...EQUIPMENT,...PROCESS_LINES].some(item=>item.id===id)?id:null;};
+const captureMode=new URLSearchParams(location.search).get('capture')==='1';
 export default function VisualOverview({machines,production,history,selected,onSelect,view,setView,paused,setPaused,mode,error,onSettings,eco}) {
   const [equipmentFocus,setEquipmentFocus]=useState(()=>initialEquipment()||'BS'),[cameraRequest,setCameraRequest]=useState(0);
   const [area,setArea]=useState(initialArea),[roof,setRoof]=useState(()=>!['process','lines','oldoffice','pavilion'].includes(initialArea())),[night,setNight]=useState(false);
@@ -19,7 +20,7 @@ export default function VisualOverview({machines,production,history,selected,onS
   const [loopStep,setLoopStep]=useState(null),[walking,setWalking]=useState(false);
   const canWalk=import.meta.env.VITE_RENDER_PROFILE!=='tablet';
   function startWalking(){setFollow(false);setLoopStep(null);setRoof(true);onSelect(null);setWalking(true);}
-  useEffect(()=>{if(initialArea()==='process'&&initialEquipment()){setView('detail');setPaused(false);}},[setView,setPaused]);
+  useEffect(()=>{if(['process','lines'].includes(initialArea())&&initialEquipment()){setView('detail');setPaused(false);}},[setView,setPaused]);
   const isScene=area!=='panels',step=JOURNEY_STEPS[journey.index];
   const showInterior=isScene&&(follow?step.cutaway:!roof);
   function seek(index,repeat=false){setLoopStep(repeat?index:null);setRequest(r=>({index,nonce:r.nonce+1}));setFollow(true);setPaused(false);}
@@ -30,7 +31,7 @@ export default function VisualOverview({machines,production,history,selected,onS
   function inspectLine(line){setLoopStep(null);setEquipmentFocus(line.id);chooseView('detail');setRoof(false);setRequest(r=>({index:line.step,progress:.3,nonce:r.nonce+1}));setPaused(false);}
   function showArea(id){setWalking(false);setLoopStep(null);if(id==='process'&&!EQUIPMENT.some(s=>s.id===equipmentFocus))setEquipmentFocus('BS');setFollow(false);setArea(id);setRoof(!['process','lines'].includes(id));chooseView(id==='lines'?'top':'perspective');if(id==='lines'){setRequest(r=>({index:S.form,progress:.3,nonce:r.nonce+1}));setPaused(false);}if(id==='trucks'||id==='dispatch'){setRequest(r=>({index:S.dispatch,nonce:r.nonce+1}));setPaused(true);}}
   return <section className="visual-overview">
-    <div className={`visual-factory area-${area}${night?' is-night':''}${walking?' is-walking':''}`}>
+    <div className={`visual-factory area-${area}${night?' is-night':''}${walking?' is-walking':''}${captureMode?' film-capture':''}`}>
       <div className="factory-toolbar">
       <div className="factory-areas">{AREAS.map(([id,title,Icon])=><button key={id} className={!follow&&area===id?'active':''} onClick={()=>showArea(id)}><Icon size={15}/>{title}</button>)}</div>
       {isScene&&<div className="factory-controls">{canWalk&&<button className={`icon-button bordered walk-toggle ${walking?'active':''}`} aria-label="Pyýada gezinti" aria-pressed={walking} onClick={()=>walking?setWalking(false):startWalking()}><Footprints size={17}/><span>Pyýada</span></button>}<div className="view-switch lighting-switch" role="group" aria-label="Gündiz ýa-da gije"><button className={!night?'active':''} aria-pressed={!night} onClick={()=>setNight(false)}><Sun size={15}/>Gündiz</button><button className={night?'active':''} aria-pressed={night} onClick={()=>setNight(true)}><Moon size={15}/>Gije</button></div>{!walking&&<><div className="view-switch"><button className={view==='perspective'?'active':''} onClick={()=>chooseView('perspective')}><Box size={15}/>3D</button><button className={view==='top'?'active':''} onClick={()=>chooseView('top')}><Layers3 size={15}/>Üstden</button>{['trucks','dispatch','process','oldsite'].includes(area)&&<button className={view==='detail'?'active':''} aria-label={area==='process'?'Enjamyň ýakyn görnüşi':area==='oldsite'?'Köne zawodyň içi':'Ulagyň ýakyn görnüşi'} onClick={()=>{if(area==='process')inspectEquipment(equipmentFocus);else {if(area==='oldsite')setRoof(false);chooseView('detail');}}}><ZoomIn size={15}/>Ýakyn</button>}</div></>}<button className={`icon-button bordered ${!showInterior?'active':''}`} aria-label={showInterior?'Üçegi görkez':'Üçegi gizle'} title={showInterior?'Üçegi görkez':'Üçegi gizle'} onClick={()=>{setFollow(false);setRoof(showInterior);}}><Warehouse size={17}/></button><button className="icon-button bordered" aria-label={paused?'Hereketi dowam et':'Hereketi sakla'} onClick={()=>setPaused(!paused)}>{paused?<Play size={17}/>:<Pause size={17}/>}</button>{onSettings&&<button className="icon-button bordered" aria-label="Görkeziş sazlamalary" onClick={onSettings}><SlidersHorizontal size={17}/></button>}</div>}

@@ -1,0 +1,38 @@
+{
+  "url": "https://akbulut.com.tm/zawod/",
+  "published_at_utc": "2026-12-04T05:39:57.694537+00:00",
+  "target": "/var/www/zawod",
+  "backup": "/var/backups/akbulut-zawod-20261204T053820Z.tar.gz",
+  "previous_directory": "/home/ubuntu/akbulut-zawod-previous-20261204T053820Z",
+  "file_count": 54,
+  "index_sha256": "59199693d83a26f98ce03ded38287aa5c2bd4b753daeb99c54a014f8b7593ae0",
+  "verified_entry_assets": [
+    "/zawod/brand/akbulut-icon.webp",
+    "/zawod/assets/index-BGg6dy20.js",
+    "/zawod/assets/react-CrowJ5J7.js",
+    "/zawod/assets/three-CcMuXUz8.js",
+    "/zawod/assets/index-DUTgZFSA.css"
+  ],
+  "activation": "atomic directory exchange",
+  "data_mode": "demo",
+  "nginx_config_changed": false,
+  "source_project": "/Users/dadebay/Developer/apps/projects/akbulut-monitor",
+  "tests": {
+    "total": 160,
+    "passed": 160,
+    "failed": 0
+  },
+  "fix": "Raised the board stucco feed route from 7m to 8m to clear neighbouring rotating equipment; assembled rotation regression passes.",
+  "public_html_sha256_verified": true,
+  "live_models_verified": [
+    "models/cad-interiors.glb",
+    "models/man-tractor-cab-tablet.glb",
+    "models/man-tractor-cab.glb"
+  ],
+  "missing_asset_status": 404,
+  "local_dev_server_stopped": true,
+  "browser_visual_check": {
+    "verified": false,
+    "reason": "In-app browser network connection closed; public HTTP, gzip, entry assets and 3D model SHA-256 checks succeeded."
+  }
+}
